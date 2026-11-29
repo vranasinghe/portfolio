@@ -90,6 +90,8 @@ export interface SkillCategory {
     brandColor: string;
     darkBrandColor?: string;
     lightPlate?: boolean;
+    /** Full-strength icon. Used when a dark wordmark would vanish on the black band. */
+    vivid?: boolean;
     bgColor: string;
     hoverGlow: string;
   }[];
@@ -181,7 +183,7 @@ export const skills: SkillCategory[] = [
       { name: "TensorFlow", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", brandColor: "#FF6F00", bgColor: "rgba(255, 111, 0, 0.12)", hoverGlow: "rgba(255, 111, 0, 0.25)" },
       { name: "Pandas", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", lightPlate: true, brandColor: "#150E89", darkBrandColor: "#ffffff", bgColor: "rgba(21, 17, 136, 0.12)", hoverGlow: "rgba(21, 17, 136, 0.25)" },
       { name: "NumPy", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", brandColor: "#4D77CF", bgColor: "rgba(77, 119, 207, 0.12)", hoverGlow: "rgba(77, 119, 207, 0.25)" },
-      { name: "Scikit-learn", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg", brandColor: "#F27F2C", bgColor: "rgba(242, 127, 44, 0.12)", hoverGlow: "rgba(242, 127, 44, 0.25)" },
+      { name: "Scikit-learn", iconUrl: "/scikit-learn.svg", vivid: true, brandColor: "#F27F2C", bgColor: "rgba(242, 127, 44, 0.12)", hoverGlow: "rgba(242, 127, 44, 0.25)" },
       { name: "Matplotlib", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg", brandColor: "#1177BB", bgColor: "rgba(17, 119, 187, 0.12)", hoverGlow: "rgba(17, 119, 187, 0.25)" },
       { name: "Jupyter", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", brandColor: "#F07325", bgColor: "rgba(240, 115, 37, 0.12)", hoverGlow: "rgba(240, 115, 37, 0.25)" },
       { name: "OpenCV", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", brandColor: "#5C3EE8", bgColor: "rgba(92, 62, 232, 0.12)", hoverGlow: "rgba(92, 62, 232, 0.25)" },
@@ -316,7 +318,7 @@ export interface MinorProject extends ProjectMetadata {
   title: string;
   description: string;
   tags: string[];
-  category: "AI / ML" | "Data & BI" | "Web Development" | "Mobile App" | "Fullstack" | "Design";
+  category: "AI / ML" | "Data & BI" | "Full-Stack Web" | "Mobile App" | "Design";
   categoryLabel?: string;
   statusLabel?: string;
   github?: string;
@@ -366,7 +368,7 @@ export const minorProjects: MinorProject[] = [
     description:
       "A modern car buying & selling marketplace platform utilizing a glassmorphic interface, client-side localStorage database simulation, and a full-stack Java Servlet backend.",
     tags: ["Java Servlets", "JavaServer Pages (JSP)", "Vanilla CSS", "ES6 JavaScript", "HTML5", "Apache Tomcat"],
-    category: "Web Development",
+    category: "Full-Stack Web",
     github: "https://github.com/vranasinghe/Second-Hand-Car-Sales-and-Purchase-Platform-",
     live: "https://vranasinghe.github.io/Second-Hand-Car-Sales-and-Purchase-Platform-/",
     imageUrl: "/Car Trader.png",
@@ -398,7 +400,7 @@ export const minorProjects: MinorProject[] = [
     description:
       "AURA is a fashion e-commerce project combining a web storefront and service backend. Shopping-assistant and virtual try-on workflows require further verification before being presented as working features.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL", "Prisma", "FastAPI", "Gemini"],
-    category: "Fullstack",
+    category: "Full-Stack Web",
     github: "https://github.com/vranasinghe/E-Commerce-web-system",
     live: "https://e-commerce-web-system.vercel.app/",
     imageUrl: "/E-Commerce Web System.webp",

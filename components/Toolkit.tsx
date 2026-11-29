@@ -92,11 +92,13 @@ export default function Toolkit() {
                   />
                 ) : skill.iconUrl ? (
                   <img
-                    src={skill.iconUrl} loading="lazy" width={36} height={36}
+                    src={skill.iconUrl} loading="lazy" width={skill.vivid ? 78 : 36} height={skill.vivid ? 46 : 36}
                     alt={skill.name}
-                    className={`relative w-[36px] h-[36px] transition-all duration-300 group-hover:scale-110 object-contain ${
+                    className={`relative transition-all duration-300 group-hover:scale-110 object-contain ${
+                      skill.vivid ? "w-[78px] h-[46px] opacity-100" : "w-[36px] h-[36px]"
+                    } ${
                       // Dark logos need a white plate to stay readable without recolouring them
-                      skill.lightPlate ? "bg-white rounded-md p-0.5" : "opacity-80 group-hover:opacity-100"
+                      skill.lightPlate ? "bg-white rounded-md p-0.5" : skill.vivid ? "" : "opacity-80 group-hover:opacity-100"
                     }`}
                   />
                 ) : null}
