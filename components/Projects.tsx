@@ -21,14 +21,14 @@ function ExternalLinkIcon() {
   );
 }
 
-const categories = ["AI / ML", "Data & BI", "Web Development", "Mobile App", "Fullstack", "Design"] as const;
+const categories = ["AI / ML", "Data & BI", "Full-Stack Web", "Mobile App", "Design"] as const;
 type Filter = "All" | (typeof categories)[number];
 const filters: Filter[] = ["All", ...categories];
 
 // Other projects reveal one desktop row at a time
 const PAGE_SIZE = 3;
 // Keep all projects; present AI, data, then software engineering evidence first.
-const projectPriority = ["AI / ML", "Data & BI", "Fullstack", "Web Development", "Mobile App", "Design"];
+const projectPriority = ["AI / ML", "Data & BI", "Full-Stack Web", "Mobile App", "Design"];
 const prioritizedProjects = [...minorProjects].sort((a, b) => projectPriority.indexOf(a.category) - projectPriority.indexOf(b.category));
 
 export default function Projects() {
