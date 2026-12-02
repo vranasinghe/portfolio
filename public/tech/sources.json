@@ -1,0 +1,9 @@
+{
+  "ai_assets": "@lobehub/icons-static-svg 1.107.0",
+  "brand_assets": "@iconify-json/logos 1.2.21",
+  "autogen.svg": "https://microsoft.github.io/autogen/stable/_static/logo.svg",
+  "dagshub.svg": "https://dagshub.com/docs/assets/images/logo.svg",
+  "xgboost.png": "https://xgboost.ai/images/logo/xgboost-logo.png",
+  "sqlserver.svg": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg",
+  "axe-core.svg": "https://www.deque.com/wp-content/uploads/2025/12/NEW-Deque-logos_Horizontal_Color_White_Logo_1.svg"
+}

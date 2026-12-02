@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { skills } from "@/data/portfolio";
 import SectionHeader from "@/components/SectionHeader";
 
-const categories = [...skills].sort((a, b) => Number(b.category === "AI & DATA") - Number(a.category === "AI & DATA"));
+const categories = skills;
 
 export default function Toolkit() {
   const [activeCategory, setActiveCategory] = useState(0);
@@ -52,13 +52,17 @@ export default function Toolkit() {
         ))}
       </motion.div>
 
-      {/* Skill grid — animated panel swap */}
-      <AnimatePresence mode="wait">
+      {categories[activeCategory].description && (
+        <p className="mb-5 text-sm text-[var(--text-muted)]">
+          {categories[activeCategory].description}
+        </p>
+      )}
+
+      {/* Mount the selected grid immediately, even during rapid category changes. */}
         <motion.div
           key={activeCategory}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.3 }}
           className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5 sm:gap-4"
         >
@@ -81,8 +85,18 @@ export default function Toolkit() {
                   backgroundColor: skill.bgColor,
                   borderColor: `${activeColor}4D` // 4D = 30% opacity in hex
                 }}
-                className="group relative overflow-hidden flex flex-col items-center justify-center gap-2 p-4 border cursor-default transition-all duration-200"
+                className={`group relative overflow-hidden flex flex-col items-center justify-center gap-2 p-4 border transition-all duration-200 ${skill.href ? "col-span-3 sm:col-span-2 lg:col-span-3" : "cursor-default"}`}
               >
+                {skill.href && (
+                  <a
+                    href={skill.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute inset-0 z-20 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent-color)]"
+                  >
+                    <span className="sr-only">View {skill.name} in the café project on GitHub (opens in a new tab)</span>
+                  </a>
+                )}
                 {/* Light band that sweeps across on hover */}
                 <span aria-hidden="true" className="tile-sweep" />
                 {skill.Icon ? (
@@ -109,11 +123,15 @@ export default function Toolkit() {
                 >
                   {skill.name}
                 </span>
+                {skill.href && (
+                  <span aria-hidden="true" className="relative text-xs text-[var(--text-secondary)] underline underline-offset-4">
+                    View café project ↗
+                  </span>
+                )}
               </motion.div>
             );
           })}
         </motion.div>
-      </AnimatePresence>
     </section>
     </div>
   );
