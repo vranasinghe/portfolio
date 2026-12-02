@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import type { SkillCategory } from "./portfolio";
-import { SiPytorch, SiOpenai, SiGooglegemini, SiClaude, SiShadcnui, SiFramer, SiFastapi, SiSocketdotio, SiSqlite, SiRedis, SiGithubactions, SiNginx, SiMlflow, SiDvc, SiPrometheus, SiGrafana, SiPytest, SiVitest, SiJupyter } from "react-icons/si";
+import { SiPytorch, SiOpenai, SiGooglegemini, SiClaude, SiLanggraph, SiLangchain, SiShadcnui, SiFramer, SiFastapi, SiSocketdotio, SiSqlite, SiRedis, SiGithubactions, SiNginx, SiMlflow, SiDvc, SiPrometheus, SiGrafana, SiPytest, SiVitest, SiJupyter } from "react-icons/si";
 
 type Skill = SkillCategory["items"][number];
 
@@ -20,12 +20,13 @@ export const additionalSkills: Record<string, Skill[]> = {
     logo("Claude API", SiClaude, "#D97757"),
   ],
   "Agentic AI": [
-    { ...logo("Custom Claude tool-calling agent", SiClaude, "#D97757"), href: "https://github.com/vranasinghe/Coffee-Shop-Management-System/blob/main/backend/controllers/aiController.js" },
+    logo("LangGraph", SiLanggraph, "#80CBC4"),
+    logo("LangChain", SiLangchain, "#80CBC4"),
   ],
   "Data Engineering & Analytics": [
-    logo("Power BI", "/tech/microsoft-power-bi.svg", "#F2C811"),
-    logo("Seaborn", "/tech/seaborn-icon.svg", "#7AA5BC"),
-    logo("SSIS", "/tech/sqlserver.svg", "#CC2927"),
+    { ...logo("Power BI", "/tech/microsoft-power-bi.svg", "#F2C811"), lightPlate: false },
+    { ...logo("Seaborn", "/tech/seaborn-icon.svg", "#7AA5BC"), lightPlate: false },
+    { ...logo("SSIS", "/tech/sqlserver.svg", "#CC2927"), lightPlate: false },
   ],
 
   "Frontend Development": [
