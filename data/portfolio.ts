@@ -1,3 +1,6 @@
+import { additionalSkills } from "@/data/skillLogos";
+import type { IconType } from "react-icons";
+
 // ═══════════════════════════════════════════════════════════
 //  CENTRAL DATA FILE — All portfolio content lives here.
 //  Components import and map over these arrays/objects.
@@ -35,56 +38,18 @@ export const heroStats = [
   { value: "LK", label: "Based in Sri Lanka" },
 ];
 
-import { IconType } from "react-icons";
-import {
-  SiPython,
-  SiJavascript,
-  SiTypescript,
-  SiMysql,
-  SiNumpy,
-  SiScikitlearn,
-  SiJupyter,
-  SiReact,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiDocker,
-  SiFigma,
-  SiGit,
-  SiIntellijidea,
-  SiPycharm,
-  SiPostman,
-  SiVite,
-  SiTailwindcss,
-  SiHtml5,
-  SiCss,
-  SiFlask,
-  SiSpringboot,
-  SiJsonwebtokens,
-  SiSupabase,
-  SiMongoose,
-  SiGithub,
-  SiLinux,
-  SiVercel,
-  SiCanva,
-  SiExpo,
-  SiKotlin,
-  SiGradle
-} from "react-icons/si";
-import { FaJava, FaRProject, FaDatabase, FaNetworkWired, FaAws } from "react-icons/fa";
-import { BiLineChart } from "react-icons/bi";
-import { DiPhotoshop, DiIllustrator } from "react-icons/di";
-import { VscVscode } from "react-icons/vsc";
+import { SiNextdotjs, SiExpress, SiExpo, SiVercel, SiGithub } from "react-icons/si";
+import { FaNetworkWired } from "react-icons/fa";
 
 // ─── SKILLS ────────────────────────────────────────────────
 export interface SkillCategory {
   category: string;
+  description?: string;
   color: string;
   icon: string;
   items: {
     name: string;
+    href?: string;
     Icon?: IconType;
     iconUrl?: string;
     brandColor: string;
@@ -97,9 +62,45 @@ export interface SkillCategory {
   }[];
 }
 
-export const skills: SkillCategory[] = [
+const existingSkills: SkillCategory[] = [
   {
-    category: "LANGUAGES",
+    category: "ML & Deep Learning",
+    color: "bg-purple-50 border-purple-200",
+    icon: "🧠",
+    items: [
+      { name: "PyTorch", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", brandColor: "#EE4C2C", bgColor: "rgba(238, 76, 44, 0.12)", hoverGlow: "rgba(238, 76, 44, 0.25)" },
+      { name: "Scikit-learn", iconUrl: "/scikit-learn.svg", vivid: true, brandColor: "#F27F2C", bgColor: "rgba(242, 127, 44, 0.12)", hoverGlow: "rgba(242, 127, 44, 0.25)" },
+      { name: "OpenCV", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", brandColor: "#5C3EE8", bgColor: "rgba(92, 62, 232, 0.12)", hoverGlow: "rgba(92, 62, 232, 0.25)" },
+    ],
+  },
+  {
+    category: "Generative AI & RAG",
+    color: "bg-purple-50 border-purple-200",
+    icon: "✨",
+    items: [
+    ],
+  },
+  {
+    category: "Agentic AI",
+    color: "bg-purple-50 border-purple-200",
+    icon: "🤖",
+    items: [],
+  },
+  {
+    category: "Data Engineering & Analytics",
+    color: "bg-purple-50 border-purple-200",
+    icon: "📊",
+    items: [
+      { name: "Pandas", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", lightPlate: true, brandColor: "#150E89", darkBrandColor: "#ffffff", bgColor: "rgba(21, 17, 136, 0.12)", hoverGlow: "rgba(21, 17, 136, 0.25)" },
+      { name: "NumPy", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", brandColor: "#4D77CF", bgColor: "rgba(77, 119, 207, 0.12)", hoverGlow: "rgba(77, 119, 207, 0.25)" },
+      { name: "Matplotlib", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg", brandColor: "#1177BB", bgColor: "rgba(17, 119, 187, 0.12)", hoverGlow: "rgba(17, 119, 187, 0.25)" },
+      { name: "Jupyter", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", brandColor: "#F07325", bgColor: "rgba(240, 115, 37, 0.12)", hoverGlow: "rgba(240, 115, 37, 0.25)" },
+      { name: "SQL", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", brandColor: "#00758F", bgColor: "rgba(0, 117, 143, 0.12)", hoverGlow: "rgba(0, 117, 143, 0.25)" },
+      { name: "SQL Server", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg", brandColor: "#CC0000", bgColor: "rgba(204, 0, 0, 0.12)", hoverGlow: "rgba(204, 0, 0, 0.25)" },
+    ],
+  },
+  {
+    category: "Programming Languages",
     color: "bg-blue-50 border-blue-200",
     icon: "💬",
     items: [
@@ -108,11 +109,10 @@ export const skills: SkillCategory[] = [
       { name: "JavaScript", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", brandColor: "#F7DF1E", bgColor: "rgba(247, 223, 30, 0.12)", hoverGlow: "rgba(247, 223, 30, 0.25)" },
       { name: "TypeScript", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", brandColor: "#3178C6", bgColor: "rgba(49, 120, 198, 0.12)", hoverGlow: "rgba(49, 120, 198, 0.25)" },
       { name: "SQL", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", brandColor: "#00758F", bgColor: "rgba(0, 117, 143, 0.12)", hoverGlow: "rgba(0, 117, 143, 0.25)" },
-      { name: "R", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg", brandColor: "#276DC3", bgColor: "rgba(39, 109, 195, 0.12)", hoverGlow: "rgba(39, 109, 195, 0.25)" },
     ],
   },
   {
-    category: "FRONTEND",
+    category: "Frontend Development",
     color: "bg-orange-50 border-orange-200",
     icon: "🎨",
     items: [
@@ -125,73 +125,60 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    category: "MOBILE DEV",
-    color: "bg-teal-50 border-teal-200",
-    icon: "📱",
-    items: [
-      { name: "React Native", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", brandColor: "#61DAFB", bgColor: "rgba(97, 218, 251, 0.12)", hoverGlow: "rgba(97, 218, 251, 0.25)" },
-      { name: "Expo", Icon: SiExpo, brandColor: "#374151", darkBrandColor: "#ffffff", bgColor: "rgba(55, 65, 81, 0.09)", hoverGlow: "rgba(55, 65, 81, 0.2)" },
-      { name: "Kotlin", Icon: SiKotlin, brandColor: "#7F52FF", bgColor: "rgba(127, 82, 255, 0.12)", hoverGlow: "rgba(127, 82, 255, 0.25)" },
-      { name: "Gradle", Icon: SiGradle, brandColor: "#02303A", darkBrandColor: "#02A58F", bgColor: "rgba(2, 48, 58, 0.12)", hoverGlow: "rgba(2, 48, 58, 0.25)" },
-    ],
-  },
-  {
-    category: "BACKEND",
+    category: "Backend & APIs",
     color: "bg-green-50 border-green-200",
     icon: "⚙️",
     items: [
       { name: "Node.js", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", brandColor: "#68A063", bgColor: "rgba(104, 160, 99, 0.12)", hoverGlow: "rgba(104, 160, 99, 0.25)" },
       { name: "Express", Icon: SiExpress, brandColor: "#1a1a2e", darkBrandColor: "#ffffff", bgColor: "rgba(26, 26, 46, 0.09)", hoverGlow: "rgba(26, 26, 46, 0.2)" },
-      { name: "Flask", Icon: SiFlask, brandColor: "#2d3748", darkBrandColor: "#ffffff", bgColor: "rgba(45, 55, 72, 0.09)", hoverGlow: "rgba(45, 55, 72, 0.2)" },
       { name: "Spring Boot", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg", brandColor: "#6DB33F", bgColor: "rgba(109, 179, 63, 0.12)", hoverGlow: "rgba(109, 179, 63, 0.25)" },
       { name: "REST APIs", Icon: FaNetworkWired, brandColor: "#007BFF", bgColor: "rgba(0, 123, 255, 0.12)", hoverGlow: "rgba(0, 123, 255, 0.25)" },
       { name: "JWT", iconUrl: "/Jwt-Icon--Streamline-Svg-Logos.svg", brandColor: "#FBB829", bgColor: "rgba(251, 184, 41, 0.12)", hoverGlow: "rgba(251, 184, 41, 0.25)" },
     ],
   },
   {
-    category: "DATABASES",
+    category: "Mobile Development",
+    color: "bg-teal-50 border-teal-200",
+    icon: "📱",
+    items: [
+      { name: "React Native", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", brandColor: "#61DAFB", bgColor: "rgba(97, 218, 251, 0.12)", hoverGlow: "rgba(97, 218, 251, 0.25)" },
+      { name: "Expo", Icon: SiExpo, brandColor: "#374151", darkBrandColor: "#ffffff", bgColor: "rgba(55, 65, 81, 0.09)", hoverGlow: "rgba(55, 65, 81, 0.2)" },
+    ],
+  },
+  {
+    category: "Databases & Storage",
     color: "bg-yellow-50 border-yellow-200",
     icon: "🗄️",
     items: [
       { name: "PostgreSQL", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", brandColor: "#336791", bgColor: "rgba(51, 103, 145, 0.12)", hoverGlow: "rgba(51, 103, 145, 0.25)" },
       { name: "Supabase", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg", brandColor: "#3ECF8E", bgColor: "rgba(62, 207, 142, 0.12)", hoverGlow: "rgba(62, 207, 142, 0.25)" },
       { name: "Firebase", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg", brandColor: "#FFCA28", bgColor: "rgba(255, 202, 40, 0.12)", hoverGlow: "rgba(255, 202, 40, 0.25)" },
-      { name: "Neon", Icon: FaDatabase, brandColor: "#00E599", bgColor: "rgba(0, 229, 153, 0.12)", hoverGlow: "rgba(0, 229, 153, 0.25)" },
       { name: "MongoDB", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", brandColor: "#47A248", bgColor: "rgba(71, 162, 72, 0.12)", hoverGlow: "rgba(71, 162, 72, 0.25)" },
-      { name: "MySQL", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", brandColor: "#00758F", bgColor: "rgba(0, 117, 143, 0.12)", hoverGlow: "rgba(0, 117, 143, 0.25)" },
-      { name: "MS SQL Server", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg", brandColor: "#CC0000", bgColor: "rgba(204, 0, 0, 0.12)", hoverGlow: "rgba(204, 0, 0, 0.25)" },
+      { name: "SQL Server", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg", brandColor: "#CC0000", bgColor: "rgba(204, 0, 0, 0.12)", hoverGlow: "rgba(204, 0, 0, 0.25)" },
       { name: "Mongoose", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg", brandColor: "#880000", bgColor: "rgba(136, 0, 0, 0.12)", hoverGlow: "rgba(136, 0, 0, 0.25)" },
     ],
   },
   {
-    category: "DEVOPS & CLOUD",
+    category: "DevOps & MLOps",
+    description: "Local MLOps tooling, monitoring instrumentation, and deployment configuration.",
     color: "bg-cyan-50 border-cyan-200",
     icon: "☁️",
     items: [
       { name: "Docker", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", brandColor: "#0DB7ED", bgColor: "rgba(13, 183, 237, 0.12)", hoverGlow: "rgba(13, 183, 237, 0.25)" },
       { name: "Vercel", Icon: SiVercel, brandColor: "#000000", darkBrandColor: "#ffffff", bgColor: "rgba(0, 0, 0, 0.07)", hoverGlow: "rgba(0, 0, 0, 0.18)" },
-      { name: "AWS", Icon: FaAws, brandColor: "#FF9900", bgColor: "rgba(255, 153, 0, 0.12)", hoverGlow: "rgba(255, 153, 0, 0.25)" },
       { name: "Maven", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg", brandColor: "#C23531", bgColor: "rgba(194, 53, 49, 0.12)", hoverGlow: "rgba(194, 53, 49, 0.25)" },
     ],
   },
   {
-    category: "AI & DATA",
-    color: "bg-purple-50 border-purple-200",
-    icon: "🧠",
+    category: "Testing & Quality Assurance",
+    color: "bg-pink-50 border-pink-200",
+    icon: "🛡️",
     items: [
-      { name: "PyTorch", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", brandColor: "#EE4C2C", bgColor: "rgba(238, 76, 44, 0.12)", hoverGlow: "rgba(238, 76, 44, 0.25)" },
-      { name: "TensorFlow", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", brandColor: "#FF6F00", bgColor: "rgba(255, 111, 0, 0.12)", hoverGlow: "rgba(255, 111, 0, 0.25)" },
-      { name: "Pandas", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", lightPlate: true, brandColor: "#150E89", darkBrandColor: "#ffffff", bgColor: "rgba(21, 17, 136, 0.12)", hoverGlow: "rgba(21, 17, 136, 0.25)" },
-      { name: "NumPy", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", brandColor: "#4D77CF", bgColor: "rgba(77, 119, 207, 0.12)", hoverGlow: "rgba(77, 119, 207, 0.25)" },
-      { name: "Scikit-learn", iconUrl: "/scikit-learn.svg", vivid: true, brandColor: "#F27F2C", bgColor: "rgba(242, 127, 44, 0.12)", hoverGlow: "rgba(242, 127, 44, 0.25)" },
-      { name: "Matplotlib", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg", brandColor: "#1177BB", bgColor: "rgba(17, 119, 187, 0.12)", hoverGlow: "rgba(17, 119, 187, 0.25)" },
-      { name: "Jupyter", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", brandColor: "#F07325", bgColor: "rgba(240, 115, 37, 0.12)", hoverGlow: "rgba(240, 115, 37, 0.25)" },
-      { name: "OpenCV", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", brandColor: "#5C3EE8", bgColor: "rgba(92, 62, 232, 0.12)", hoverGlow: "rgba(92, 62, 232, 0.25)" },
     ],
   },
   {
-    category: "TOOLS",
-    color: "bg-pink-50 border-pink-200",
+    category: "Development Tools",
+    color: "bg-rose-50 border-rose-200",
     icon: "🛠️",
     items: [
       { name: "Git", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", brandColor: "#F05032", bgColor: "rgba(240, 80, 50, 0.12)", hoverGlow: "rgba(240, 80, 50, 0.25)" },
@@ -200,13 +187,12 @@ export const skills: SkillCategory[] = [
       { name: "IntelliJ IDEA", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg", brandColor: "#FF0050", bgColor: "rgba(255, 0, 80, 0.10)", hoverGlow: "rgba(255, 0, 80, 0.22)" },
       { name: "PyCharm", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg", brandColor: "#21D789", bgColor: "rgba(33, 215, 137, 0.10)", hoverGlow: "rgba(33, 215, 137, 0.22)" },
       { name: "Android Studio", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg", brandColor: "#3DDC84", bgColor: "rgba(61, 220, 132, 0.12)", hoverGlow: "rgba(61, 220, 132, 0.25)" },
-      { name: "Postman", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg", brandColor: "#FF6C37", bgColor: "rgba(255, 108, 55, 0.12)", hoverGlow: "rgba(255, 108, 55, 0.25)" },
     ],
   },
   {
-    category: "MEDIA & DESIGN",
+    category: "Design Tools",
     color: "bg-rose-50 border-rose-200",
-    icon: "🖌️",
+    icon: "🎨",
     items: [
       { name: "Figma", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", brandColor: "#A259FF", bgColor: "rgba(162, 89, 255, 0.12)", hoverGlow: "rgba(162, 89, 255, 0.25)" },
       { name: "Premiere Pro", iconUrl: "/Adobe_Premiere_Pro_CC_icon.svg", brandColor: "#001489", bgColor: "rgba(0, 20, 137, 0.10)", hoverGlow: "rgba(0, 20, 137, 0.22)" },
@@ -217,6 +203,14 @@ export const skills: SkillCategory[] = [
     ],
   },
 ];
+
+// Keep existing logo definitions and append the requested tools without duplicates.
+export const skills: SkillCategory[] = existingSkills.map(group => ({
+  ...group,
+  items: [...group.items, ...(additionalSkills[group.category] ?? []).filter(
+    item => !group.items.some(existing => existing.name === item.name)
+  )],
+}));
 
 // ─── FEATURED PROJECTS ────────────────────────────────────
 export interface ProjectMetadata {
