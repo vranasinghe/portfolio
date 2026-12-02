@@ -50,7 +50,7 @@ export const additionalSkills: Record<string, Skill[]> = {
     logo("Prometheus", SiPrometheus, "#E6522C"),
     logo("Grafana", SiGrafana, "#F46800"),
   ],
-  "Testing & Quality Assurance": [
+  "Testing": [
     logo("Pytest", SiPytest, "#0A9EDC"),
     logo("Playwright", "/tech/playwright.svg", "#45BA4B"),
     logo("Vitest", SiVitest, "#A9CC6A"),

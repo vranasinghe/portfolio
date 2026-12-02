@@ -170,7 +170,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Testing & Quality Assurance",
+    category: "Testing",
     color: "bg-pink-50 border-pink-200",
     icon: "🛡️",
     items: [
