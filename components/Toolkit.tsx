@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { skills } from "@/data/portfolio";
 import SectionHeader from "@/components/SectionHeader";
@@ -9,7 +9,6 @@ const categories = skills;
 
 export default function Toolkit() {
   const [activeCategory, setActiveCategory] = useState(0);
-  const categoryId = useId();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -20,34 +19,22 @@ export default function Toolkit() {
         title="Tech Stack"
       />
 
-      <div className="mb-5 md:hidden">
-        <label htmlFor={categoryId} className="mb-2 block text-sm text-[var(--text-secondary)]">
-          Skill category
-        </label>
-        <select
-          id={categoryId}
-          value={activeCategory}
-          onChange={event => setActiveCategory(Number(event.target.value))}
-          className="min-h-12 w-full min-w-0 border border-[var(--border-color)] bg-[var(--card-bg)] px-3 py-3 text-base text-[var(--text-primary)] [color-scheme:dark] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f56f0]"
-        >
-          {categories.map((category, index) => (
-            <option key={category.category} value={index}>{category.category}</option>
-          ))}
-        </select>
-      </div>
-
-      {/* Wider screens have enough room to show all category buttons. */}
+      {/* Category tabs: one swipeable line on phones instead of five wrapped rows */}
       <motion.div
-        className="hidden md:flex md:flex-wrap gap-2 mb-6"
+        className="scroll-strip gap-2 mb-5 md:mb-6"
         role="group"
         aria-label="Skill categories"
-        initial={false}
+        initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }} transition={{ delay: 0.2 }}
       >
         {categories.map((cat, i) => (
           <button
             key={cat.category}
-            onClick={() => setActiveCategory(i)}
+            onClick={(e) => {
+              setActiveCategory(i);
+              // Bring a half-hidden tab fully into the swipe row
+              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+            }}
             aria-pressed={activeCategory === i}
             className={`relative flex min-h-11 md:min-h-0 items-center gap-1.5 whitespace-nowrap px-4 py-2 text-sm font-medium border overflow-hidden transition-colors duration-200 ${activeCategory === i
                 ? "text-white border-[#1f56f0]"
