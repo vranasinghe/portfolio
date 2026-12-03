@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useId, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { skills } from "@/data/portfolio";
 import SectionHeader from "@/components/SectionHeader";
 
@@ -9,6 +9,8 @@ const categories = skills;
 
 export default function Toolkit() {
   const [activeCategory, setActiveCategory] = useState(0);
+  const categoryId = useId();
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="band-dark">
@@ -18,22 +20,34 @@ export default function Toolkit() {
         title="Tech Stack"
       />
 
-      {/* Category tabs: one swipeable line on phones instead of five wrapped rows */}
+      <div className="mb-5 md:hidden">
+        <label htmlFor={categoryId} className="mb-2 block text-sm text-[var(--text-secondary)]">
+          Skill category
+        </label>
+        <select
+          id={categoryId}
+          value={activeCategory}
+          onChange={event => setActiveCategory(Number(event.target.value))}
+          className="min-h-12 w-full min-w-0 border border-[var(--border-color)] bg-[var(--card-bg)] px-3 py-3 text-base text-[var(--text-primary)] [color-scheme:dark] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f56f0]"
+        >
+          {categories.map((category, index) => (
+            <option key={category.category} value={index}>{category.category}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Wider screens have enough room to show all category buttons. */}
       <motion.div
-        className="scroll-strip gap-2 mb-5 md:mb-6"
+        className="hidden md:flex md:flex-wrap gap-2 mb-6"
         role="group"
         aria-label="Skill categories"
-        initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }}
+        initial={false}
         viewport={{ once: true }} transition={{ delay: 0.2 }}
       >
         {categories.map((cat, i) => (
           <button
             key={cat.category}
-            onClick={(e) => {
-              setActiveCategory(i);
-              // Bring a half-hidden tab fully into the swipe row
-              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
-            }}
+            onClick={() => setActiveCategory(i)}
             aria-pressed={activeCategory === i}
             className={`relative flex min-h-11 md:min-h-0 items-center gap-1.5 whitespace-nowrap px-4 py-2 text-sm font-medium border overflow-hidden transition-colors duration-200 ${activeCategory === i
                 ? "text-white border-[#1f56f0]"
@@ -44,7 +58,7 @@ export default function Toolkit() {
               <motion.span
                 layoutId="toolkit-tab-pill"
                 className="absolute inset-0 bg-[#1f56f0]"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
             <span className="relative z-10">{cat.category}</span>
@@ -61,10 +75,10 @@ export default function Toolkit() {
       {/* Mount the selected grid immediately, even during rapid category changes. */}
         <motion.div
           key={activeCategory}
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5 sm:gap-4"
+          className="grid grid-cols-2 min-[480px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5 sm:gap-4"
         >
           {categories[activeCategory].items.map((skill, i) => {
             // Skills sit on the black band: use the light variant of dark brand colours when defined
@@ -73,7 +87,7 @@ export default function Toolkit() {
             return (
               <motion.div
                 key={skill.name}
-                initial={{ opacity: 0, scale: 0.85 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.04, duration: 0.25 }}
                 whileHover={{
@@ -85,7 +99,7 @@ export default function Toolkit() {
                   backgroundColor: skill.bgColor,
                   borderColor: `${activeColor}4D` // 4D = 30% opacity in hex
                 }}
-                className={`group relative overflow-hidden flex flex-col items-center justify-center gap-2 p-4 border transition-all duration-200 ${skill.href ? "col-span-3 sm:col-span-2 lg:col-span-3" : "cursor-default"}`}
+                className={`group relative min-w-0 min-h-[112px] overflow-hidden flex flex-col items-center justify-center gap-2 p-3 sm:p-4 border transition-all duration-200 ${skill.href ? "col-span-2 lg:col-span-3" : "cursor-default"}`}
               >
                 {skill.href && (
                   <a
@@ -101,7 +115,7 @@ export default function Toolkit() {
                 <span aria-hidden="true" className="tile-sweep" />
                 {skill.Icon ? (
                   <skill.Icon
-                    className="relative text-[36px] transition-all duration-300 opacity-80 group-hover:opacity-100 group-hover:scale-110"
+                    className="relative h-[46px] w-9 shrink-0 transition-all duration-300 opacity-80 group-hover:opacity-100 group-hover:scale-110"
                     style={{ color: activeColor }}
                   />
                 ) : skill.iconUrl ? (
@@ -117,7 +131,7 @@ export default function Toolkit() {
                   />
                 ) : null}
                 <span
-                  className="relative text-xs text-center font-medium text-[var(--text-secondary)] leading-tight transition-colors duration-300"
+                  className="relative max-w-full break-words text-[13px] sm:text-xs text-center font-medium text-[var(--text-secondary)] leading-snug transition-colors duration-300"
                   onMouseEnter={e => (e.currentTarget.style.color = activeColor)}
                   onMouseLeave={e => (e.currentTarget.style.color = '')}
                 >
