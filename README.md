@@ -12,10 +12,6 @@
 
 [**Live site**](https://www.venuja.online) · [**LinkedIn**](https://www.linkedin.com/in/venuja-ranasinghe-522a63423/) · [**GitHub**](https://github.com/vranasinghe) · [**Email**](mailto:venujaranasinghe26@gmail.com)
 
-<a href="https://www.venuja.online">
-  <img src="docs/screenshots/home.png" alt="Portfolio home page with an interactive 3D robot beside the introduction" width="100%" />
-</a>
-
 </div>
 
 ## Overview
