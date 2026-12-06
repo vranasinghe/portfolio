@@ -2,7 +2,9 @@
 
 # Venuja Ranasinghe — Portfolio
 
-**Data Science & AI undergraduate at SLIIT, building machine learning, web and mobile applications.**
+**Data Science & AI · Full-Stack Development · Applied Machine Learning**
+
+Personal portfolio of Venuja Ranasinghe, a Data Science & AI undergraduate at SLIIT.
 
 [![CI](https://github.com/vranasinghe/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/vranasinghe/portfolio/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -16,21 +18,37 @@
 
 ## Overview
 
-This is the source code of my personal portfolio. It presents my projects, skills, experience and certifications, and includes the server features behind them: a contact form, an invite-only client review system, GitHub activity and a built-in portfolio guide.
+A personal portfolio showcasing projects across machine learning, data analytics, and web and mobile development. Built with Next.js, React, and TypeScript, the application combines an interactive 3D introduction with a project gallery, GitHub contribution activity, client reviews, and a portfolio assistant.
 
-I am currently looking for a **Data Science internship**.
+The repository includes the frontend experience and server-side integrations for contact email delivery, review management, and portfolio questions.
+
+**Currently seeking a Data Science internship.**
+
+## Contents
+
+- [Features](#features)
+- [Technology stack](#technology-stack)
+- [Selected projects](#selected-projects)
+- [Local development](#local-development)
+- [Configuration](#configuration)
+- [Development commands](#development-commands)
+- [Repository structure](#repository-structure)
+- [API reference](#api-reference)
+- [Client review management](#client-review-management)
+- [Contact](#contact)
+- [License](#license)
 
 ## Features
 
-- **Interactive hero** — a Spline 3D robot, an animated node-network background and a typewriter introduction.
-- **Project showcase** — featured case studies and a category-filtered gallery.
-- **Vee, the portfolio guide** — a chat assistant that answers from the portfolio's own data. When Gemini is configured, it only matches the question to a topic; without it, Vee uses scripted matching.
-- **Contact form** — server-side email delivery through Resend, with input validation and rate limiting.
-- **Client reviews** — single-use invite links, published to Supabase on submission, with a password-protected admin page.
-- **GitHub activity** — a contribution calendar read from the GitHub GraphQL API and cached for an hour.
-- **Accessible and responsive** — mobile-first layouts that respect the reduced-motion preference.
+- **Interactive introduction:** Spline 3D character, animated network background, and typewriter text.
+- **Project showcase:** Featured projects and a gallery organized by category.
+- **Portfolio assistant:** Vee answers questions using the portfolio's own content, with optional Gemini topic matching and scripted fallback responses.
+- **Contact workflow:** Server-side email delivery through Resend, with input validation and rate limiting.
+- **Client reviews:** Single-use invitation links, Supabase storage, and password-protected administration.
+- **GitHub activity:** Contribution data retrieved through GitHub GraphQL and cached for one hour.
+- **Responsive interface:** Mobile-first layouts, keyboard navigation, and support for reduced-motion preferences.
 
-## Tech stack
+## Technology stack
 
 | Area | Technology |
 |---|---|
@@ -40,7 +58,7 @@ I am currently looking for a **Data Science internship**.
 | Services | Resend (email), Supabase (reviews), GitHub GraphQL, Google Gemini |
 | Delivery | Vercel, GitHub Actions |
 
-## Featured projects
+## Selected projects
 
 | Project | Built with | Links |
 |---|---|---|
@@ -51,25 +69,57 @@ I am currently looking for a **Data Science internship**.
 | **Aura Space** | React, Vite, Supabase | [Code](https://github.com/vranasinghe/Real-state-project) · [Live](https://real-state-project-gamma.vercel.app) |
 | **Bright Future Voting Platform** | Spring Boot, React, Docker | [Code](https://github.com/vranasinghe/web-voting-system) · [Live](https://web-voting-system.vercel.app/) |
 
-More work is listed on the [live site](https://www.venuja.online/#projects).
+Explore the complete project collection on the [live portfolio](https://www.venuja.online/#projects).
 
-## Getting started
+## Local development
 
-**Requirements:** Node.js 20 or newer, and npm.
+### Prerequisites
+
+- Node.js 20 or later
+- npm
+- Git
+
+### Installation
 
 ```bash
 git clone https://github.com/vranasinghe/portfolio.git
 cd portfolio
-npm install
-cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
+npm ci
+```
+
+Create a local configuration file:
+
+```bash
+cp .env.example .env.local
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open <http://localhost:3000>. The site runs without any keys; each service below stays unavailable or falls back until it is configured.
+Open [localhost:3000](http://localhost:3000). To use port 3005:
+
+```bash
+npm run dev -- --port 3005
+```
+
+The portfolio can run without service credentials. Vee uses scripted responses, while email delivery, live GitHub activity, and database-backed reviews require the corresponding configuration below.
+
+## Configuration
+
+Use [`.env.example`](.env.example) as the configuration reference. Set local values in `.env.local` and deployment values in the hosting provider's environment settings. Keep credentials out of version control.
 
 ### Environment variables
 
-Set these in `.env.local`, and in your hosting provider for deployments. All except `NEXT_PUBLIC_SHOW_REVIEWS` are server-only — never prefix them with `NEXT_PUBLIC_`.
+Only `NEXT_PUBLIC_SHOW_REVIEWS` and `NEXT_PUBLIC_WHATSAPP_NUMBER` are intended for the browser. Keep all API keys, signing secrets, and admin credentials server-side.
 
 | Variable | Used for | Notes |
 |---|---|---|
@@ -85,8 +135,9 @@ Set these in `.env.local`, and in your hosting provider for deployments. All exc
 | `GEMINI_API_KEY` | Vee | Optional |
 | `GEMINI_MODEL` | Vee | Optional; defaults to `gemini-flash-latest` |
 | `NEXT_PUBLIC_SHOW_REVIEWS` | Reviews section | Set to `false` to hide it |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp contact link | Optional; international format, without spaces or dashes |
 
-## Scripts
+## Development commands
 
 | Command | Description |
 |---|---|
@@ -96,9 +147,18 @@ Set these in `.env.local`, and in your hosting provider for deployments. All exc
 | `npm test` | Run the regression checks (external services are mocked) |
 | `npm run typecheck` | Type-check with TypeScript |
 
-Every pull request to `main` runs the tests, type check and build in GitHub Actions.
+### Continuous integration
 
-## Project structure
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs regression checks, TypeScript validation, and a production build for pull requests targeting `main` and pushes to `main`.
+
+### Production preview
+
+```bash
+npm run build
+npm run start
+```
+
+## Repository structure
 
 ```text
 app/           Pages and API routes
@@ -111,9 +171,9 @@ supabase/      Database schema for reviews
 docs/          Planning and implementation notes
 ```
 
-Most content — profile, skills, projects, experience, education, certifications and achievements — is edited in [`data/portfolio.ts`](data/portfolio.ts).
+Update profile details, skills, projects, experience, education, certifications, and achievements in [`data/portfolio.ts`](data/portfolio.ts). Additional technology logos are defined in [`data/skillLogos.ts`](data/skillLogos.ts); bundled reviews are stored in [`data/approvedReviews.json`](data/approvedReviews.json).
 
-## API routes
+## API reference
 
 | Route | Method | Purpose |
 |---|---|---|
@@ -123,29 +183,28 @@ Most content — profile, skills, projects, experience, education, certification
 | `/api/vee` | `POST` | Ask the portfolio guide |
 | `/api/admin/*` | Various | Login, invite links and review management |
 
-## Client reviews
+## Client review management
 
-**Setup**
+### Setup
 
-1. Create a Supabase project and run [`supabase/reviews.sql`](supabase/reviews.sql) in its SQL Editor. Row Level Security stays on with no policies, so only the site's server can access reviews.
+1. Create a Supabase project and run [`supabase/reviews.sql`](supabase/reviews.sql) in its SQL Editor. The schema enables Row Level Security and grants the server role access without exposing the table to public clients.
 2. Set the Supabase variables, `REVIEW_INVITE_SECRET` and `ADMIN_PASSWORD`.
 
-**Use**
+### Workflow
 
-1. Open `/admin/review-link`, log in and create a link for a client.
-2. The client submits the form, and the review appears on the site straight away. Each link works once.
-3. Open `/admin/reviews` to delete a review. To hide one instead, set its `status` to `hidden` in Supabase.
+1. Sign in at `/admin/review-link` and generate an invitation link.
+2. Share the link with the client. A submitted review is published immediately, and each invitation can be used once.
+3. Manage published reviews at `/admin/reviews`. To hide a review without deleting it, set its `status` to `hidden` in Supabase.
 
-**Good to know**
+### Operational notes
 
-- Reviews added by hand to `data/approvedReviews.json` are shown too, and are the fallback if Supabase is unreachable.
-- Free Supabase projects pause after about a week of inactivity; resume the project from its dashboard.
-- Changing `REVIEW_INVITE_SECRET` cancels all invite links and logs out all admin sessions.
-- Rate limits are kept per server process. Add hosting-level limits and provider quotas for stronger protection.
+- Bundled reviews in `data/approvedReviews.json` appear alongside stored reviews and provide a fallback when Supabase is unavailable.
+- Changing `REVIEW_INVITE_SECRET` invalidates existing invitation links and admin sessions.
+- Rate limits are maintained per server process. Configure hosting-level limits and provider quotas to control usage across multiple instances.
 
 ## Contact
 
-I am open to internship opportunities and collaboration.
+For internship opportunities, project collaboration, or questions about this portfolio:
 
 - Email: [venujaranasinghe26@gmail.com](mailto:venujaranasinghe26@gmail.com)
 - LinkedIn: [Venuja Ranasinghe](https://www.linkedin.com/in/venuja-ranasinghe-522a63423/)
@@ -156,4 +215,4 @@ I am open to internship opportunities and collaboration.
 
 Copyright © 2026 Venuja Ranasinghe. **All rights reserved.**
 
-The code is public for viewing and evaluation only. It may not be copied, reused or redeployed without written permission. See [LICENSE](LICENSE).
+This repository is available for viewing and evaluation. Reuse, modification, redistribution, or deployment requires prior written permission. Third-party dependencies and assets remain subject to their respective licenses. See [LICENSE](LICENSE) for the full terms.
