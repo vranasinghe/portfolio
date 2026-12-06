@@ -38,7 +38,7 @@ export const heroStats = [
   { value: "LK", label: "Based in Sri Lanka" },
 ];
 
-import { SiNextdotjs, SiExpress, SiExpo, SiVercel, SiGithub } from "react-icons/si";
+import { SiNextdotjs, SiExpress, SiExpo, SiVercel, SiGithub, SiTensorflow } from "react-icons/si";
 import { FaNetworkWired } from "react-icons/fa";
 
 // ─── SKILLS ────────────────────────────────────────────────
@@ -69,6 +69,7 @@ const existingSkills: SkillCategory[] = [
     icon: "🧠",
     items: [
       { name: "PyTorch", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", brandColor: "#EE4C2C", bgColor: "rgba(238, 76, 44, 0.12)", hoverGlow: "rgba(238, 76, 44, 0.25)" },
+      { name: "TensorFlow", Icon: SiTensorflow, brandColor: "#FF6F00", bgColor: "rgba(255, 111, 0, 0.12)", hoverGlow: "rgba(255, 111, 0, 0.25)" },
       { name: "Scikit-learn", iconUrl: "/scikit-learn.svg", vivid: true, brandColor: "#F27F2C", bgColor: "rgba(242, 127, 44, 0.12)", hoverGlow: "rgba(242, 127, 44, 0.25)" },
       { name: "OpenCV", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", brandColor: "#5C3EE8", bgColor: "rgba(92, 62, 232, 0.12)", hoverGlow: "rgba(92, 62, 232, 0.25)" },
     ],
