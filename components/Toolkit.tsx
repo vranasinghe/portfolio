@@ -107,10 +107,10 @@ export default function Toolkit() {
                   />
                 ) : skill.iconUrl ? (
                   <img
-                    src={skill.iconUrl} loading="lazy" width={skill.vivid ? 78 : 36} height={skill.vivid ? 46 : 36}
+                    src={skill.iconUrl} loading="lazy" width={skill.squareIcon ? 46 : skill.vivid ? 78 : 36} height={skill.squareIcon || skill.vivid ? 46 : 36}
                     alt={skill.name}
                     className={`relative transition-all duration-300 group-hover:scale-110 object-contain ${
-                      skill.vivid ? "w-[78px] h-[46px] opacity-100" : "w-[36px] h-[36px]"
+                      skill.squareIcon ? "w-[46px] h-[46px] opacity-100" : skill.vivid ? "w-[78px] h-[46px] opacity-100" : "w-[36px] h-[36px]"
                     } ${
                       // Dark logos need a white plate to stay readable without recolouring them
                       skill.lightPlate ? "bg-white rounded-md p-0.5" : skill.vivid ? "" : "opacity-80 group-hover:opacity-100"
