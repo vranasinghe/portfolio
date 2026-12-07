@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/check-hierarchy.mjs && node scripts/check-phase01.cjs"
+    "test": "node scripts/check-hierarchy.mjs && node scripts/check-phase01.cjs && node scripts/check-resume.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.120.0",

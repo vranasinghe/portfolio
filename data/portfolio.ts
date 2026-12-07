@@ -19,7 +19,9 @@ export const personalInfo = {
   instagram: "https://instagram.com/venujaranasinghe",
   whatsappNumber: "+94 70 682 7870",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94706827870",
-  resumeLink: "/Resume.pdf",
+  resumeLink: process.env.NEXT_PUBLIC_RESUME_VERSION
+    ? `/Resume.pdf?v=${process.env.NEXT_PUBLIC_RESUME_VERSION}`
+    : "/Resume.pdf",
   bio: "Hello! My name is Venuja. I'm pursuing a B.Sc. (Hons) in Information Technology at SLIIT, specializing in Data Science. I enjoy building things that live on the web and training predictive models that turn raw data into something useful. I bridge complex machine learning architectures with user-centric design.",
   heroBio:
     "Third-year SLIIT undergraduate specializing in Data Science. I build full-stack web, mobile, and machine learning applications using Python, React, Node.js, and Java. Seeking a Data Science Internship.",
