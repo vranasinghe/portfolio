@@ -476,6 +476,7 @@ export const education: EducationItem[] = [
     institution: "Dharmapala Vidyalaya - Pannipitiya",
     period: "2017 — 2018",
     description: "Secondary school education including core subjects such as Mathematics, Science, and English.",
+    logo: "/dharmapala-vidyalaya-crest.svg",
     tags: ["Mathematics", "Science", "English"],
   },
 ];
