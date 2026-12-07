@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import type { SkillCategory } from "./portfolio";
-import { SiPytorch, SiOpenai, SiGooglegemini, SiClaude, SiLanggraph, SiLangchain, SiShadcnui, SiFramer, SiFastapi, SiSocketdotio, SiSqlite, SiRedis, SiGithubactions, SiNginx, SiMlflow, SiDvc, SiPrometheus, SiGrafana, SiPytest, SiVitest, SiJupyter } from "react-icons/si";
+import { SiPytorch, SiOpenai, SiGooglegemini, SiClaude, SiLanggraph, SiLangchain, SiShadcnui, SiFramer, SiFastapi, SiSocketdotio, SiSqlite, SiRedis, SiGithubactions, SiNginx, SiPytest, SiVitest, SiJupyter } from "react-icons/si";
 
 type Skill = SkillCategory["items"][number];
 
@@ -23,13 +23,13 @@ export const additionalSkills: Record<string, Skill[]> = {
     logo("LangGraph", SiLanggraph, "#80CBC4"),
     logo("LangChain", SiLangchain, "#80CBC4"),
   ],
-  "Data Engineering & Analytics": [
+  "Data Engineering": [
     { ...logo("Power BI", "/tech/microsoft-power-bi.svg", "#F2C811"), lightPlate: false },
     { ...logo("Seaborn", "/tech/seaborn-icon.svg", "#7AA5BC"), lightPlate: false },
     { ...logo("SSIS", "/tech/sqlserver.svg", "#CC2927"), lightPlate: false },
   ],
 
-  "Frontend Development": [
+  "Frontend": [
     logo("shadcn/ui", SiShadcnui, "#FFFFFF"),
     logo("Framer Motion", SiFramer, "#A970FF"),
   ],
@@ -38,24 +38,26 @@ export const additionalSkills: Record<string, Skill[]> = {
     logo("Socket.IO", SiSocketdotio, "#FFFFFF"),
   ],
 
-  "Databases & Storage": [
+  "Databases": [
     logo("SQLite", SiSqlite, "#66B8E0"),
     logo("Redis", SiRedis, "#FF4438"),
   ],
   "DevOps & MLOps": [
+    { ...logo("AWS", "/tech/aws-white-cloud.svg", "#FF9900"), lightPlate: false },
+    { ...logo("Render", "/tech/render.png", "#FFFFFF"), lightPlate: false },
     logo("GitHub Actions", SiGithubactions, "#2088FF"),
     logo("Nginx", SiNginx, "#00A84F"),
-    logo("MLflow", SiMlflow, "#43A6FF"),
-    logo("DVC", SiDvc, "#13ADC7"),
-    logo("Prometheus", SiPrometheus, "#E6522C"),
-    logo("Grafana", SiGrafana, "#F46800"),
+    { ...logo("MLflow", "/tech/mlflow-transparent.svg", "#43A6FF"), lightPlate: false, squareIcon: true },
+    { ...logo("DVC", "/tech/dvc-transparent.svg", "#13ADC7"), lightPlate: false, squareIcon: true },
+    { ...logo("Prometheus", "/tech/prometheus-transparent.svg", "#E6522C"), lightPlate: false, squareIcon: true },
+    { ...logo("Grafana", "/tech/grafana-transparent.svg", "#F46800"), lightPlate: false, squareIcon: true },
   ],
   "Testing": [
     logo("Pytest", SiPytest, "#0A9EDC"),
     logo("Playwright", "/tech/playwright.svg", "#45BA4B"),
     logo("Vitest", SiVitest, "#A9CC6A"),
   ],
-  "Development Tools": [
+  "Dev Tools": [
     logo("Jupyter Notebook", SiJupyter, "#F37626"),
   ],
 };

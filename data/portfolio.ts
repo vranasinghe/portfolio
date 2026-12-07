@@ -55,6 +55,8 @@ export interface SkillCategory {
     brandColor: string;
     darkBrandColor?: string;
     lightPlate?: boolean;
+    /** Fit a supplied logo within a consistent square, without a backing. */
+    squareIcon?: boolean;
     /** Full-strength icon. Used when a dark wordmark would vanish on the black band. */
     vivid?: boolean;
     bgColor: string;
@@ -88,7 +90,7 @@ const existingSkills: SkillCategory[] = [
     items: [],
   },
   {
-    category: "Data Engineering & Analytics",
+    category: "Data Engineering",
     color: "bg-purple-50 border-purple-200",
     icon: "📊",
     items: [
@@ -101,7 +103,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Programming Languages",
+    category: "Languages",
     color: "bg-blue-50 border-blue-200",
     icon: "💬",
     items: [
@@ -113,7 +115,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Frontend Development",
+    category: "Frontend",
     color: "bg-orange-50 border-orange-200",
     icon: "🎨",
     items: [
@@ -138,7 +140,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Mobile Development",
+    category: "Mobile",
     color: "bg-teal-50 border-teal-200",
     icon: "📱",
     items: [
@@ -147,7 +149,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Databases & Storage",
+    category: "Databases",
     color: "bg-yellow-50 border-yellow-200",
     icon: "🗄️",
     items: [
@@ -178,7 +180,7 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "Development Tools",
+    category: "Dev Tools",
     color: "bg-rose-50 border-rose-200",
     icon: "🛠️",
     items: [
