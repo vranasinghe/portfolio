@@ -10,6 +10,7 @@ import Certifications from "@/components/Certifications";
 import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
 import VeeBot from "@/components/DeferredVee";
+import ChristmasSnow from "@/components/ChristmasSnow";
 import { SHOW_ACHIEVEMENTS, SHOW_REVIEWS } from "@/lib/sections";
 
 export default function Home() {
@@ -55,6 +56,8 @@ export default function Home() {
           <Contact />
         </section>
       </div>
+
+      <ChristmasSnow />
 
       {/* Vee, the interactive portfolio guide (bottom-right) */}
       <VeeBot />
