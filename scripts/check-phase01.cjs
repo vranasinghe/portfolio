@@ -59,11 +59,32 @@ async function main() {
     try { await readSubmission(req); assert.fail('Expected rejection'); } catch (e) { check(e.status === status, 'Bounded JSON/origin ' + status); }
   }
   for (const url of ['javascript:alert(1)', 'data:text/html,x', 'https://user:password@example.com']) { try { publicUrl(url); assert.fail('Expected rejection'); } catch (e) { check(e.status === 400, 'Unsafe URL'); } }
-  let sent = 0;
-  const contact = load('app/api/contact/route.ts', { resend: { Resend: class { emails = { send: async payload => { sent++; check(payload.to === 'owner@example.com', 'Only owner receives'); return { error: null }; } }; } } }, { RESEND_API_KEY: 'test-only', CONTACT_TO_EMAIL: 'owner@example.com' });
+  const contactMails = [];
+  const contactEnv = { RESEND_API_KEY: 'test-only', CONTACT_TO_EMAIL: 'owner@example.com', CONTACT_FROM_EMAIL: 'Portfolio <hello@example.com>' };
+  const contact = load('app/api/contact/route.ts', { resend: { Resend: class { emails = { send: async payload => { contactMails.push(payload); return { error: null }; } }; } } }, contactEnv);
   check((await contact.POST(request({ name: 'Test', email: 'bad', message: 'Test' }))).status === 400, 'Contact validation');
   const goodContact = { name: 'Test', email: 'visitor@example.com', message: 'Test' };
-  result = await contact.POST(request(goodContact)); check(result.status === 200 && sent === 1 && !(await result.json()).confirmationSent, 'No visitor confirmation email');
+  result = await contact.POST(request(goodContact));
+  const acceptedContact = await result.json();
+  check(result.status === 200 && contactMails.length === 2 && acceptedContact.confirmationSent, 'Owner and client confirmation sent');
+  check(contactMails[0].to === contactEnv.CONTACT_TO_EMAIL && contactMails[0].replyTo === goodContact.email, 'Owner can reply to client');
+  check(contactMails[1].to === goodContact.email && contactMails[1].replyTo === contactEnv.CONTACT_TO_EMAIL, 'Client can reply to owner');
+  check(contactMails.every(mail => mail.from === contactEnv.CONTACT_FROM_EMAIL && mail.html.includes(acceptedContact.referenceId) && mail.text.includes(goodContact.message)), 'Both emails share reference, configured sender, and plain text fallback');
+  check(contactMails[1].html.includes('Let&rsquo;s build something') && contactMails[1].html.includes('#1f56f0') && contactMails[1].html.includes('Your submission') && contactMails[1].html.includes('While you wait'), 'Client confirmation uses reference design');
+  check(!contactMails[0].html.includes('also been sent a confirmation'), 'Owner does not assume confirmation delivery');
+  for (const throws of [false, true]) {
+    let attempts = 0;
+    const partial = load('app/api/contact/route.ts', { resend: { Resend: class { emails = { send: async () => {
+      if (++attempts === 1) return { error: null };
+      if (throws) throw new Error('Confirmation unavailable');
+      return { error: { message: 'Confirmation rejected' } };
+    } }; } } }, contactEnv);
+    result = await partial.POST(request(goodContact));
+    check(result.status === 200 && !(await result.json()).confirmationSent && attempts === 2, 'Confirmation failure preserves accepted submission');
+  }
+  let rejectedAttempts = 0;
+  const rejectedOwner = load('app/api/contact/route.ts', { resend: { Resend: class { emails = { send: async () => { rejectedAttempts++; return { error: { message: 'Owner rejected' } }; } }; } } }, contactEnv);
+  check((await rejectedOwner.POST(request(goodContact))).status === 502 && rejectedAttempts === 1, 'No client confirmation if owner notification rejected');
   const badProvider = load('app/api/contact/route.ts', { resend: { Resend: class { emails = { send: async () => { throw new Error(); } }; } } }, { RESEND_API_KEY: 'test', CONTACT_TO_EMAIL: 'owner@example.com' });
   check((await badProvider.POST(request(goodContact))).status === 502, 'Provider exception controlled');
   for (let i = 0; i < 5; i++) result = await contact.POST(request(goodContact));
