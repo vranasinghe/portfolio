@@ -202,6 +202,10 @@ Update profile details, skills, projects, experience, education, certifications,
 - Changing `REVIEW_INVITE_SECRET` invalidates existing invitation links and admin sessions.
 - Rate limits are maintained per server process. Configure hosting-level limits and provider quotas to control usage across multiple instances.
 
+## Admin letters
+
+Open `/admin/letters` to turn pasted content into a VKR letter using the supplied template. The private admin tool includes live PDF previews, PDF/Word downloads, email with a PDF attachment, and WhatsApp file sharing with a download-and-attach fallback. See [admin letter setup and usage](docs/admin-letters.md) for email configuration and sharing behavior.
+
 ## Contact
 
 For internship opportunities, project collaboration, or questions about this portfolio:

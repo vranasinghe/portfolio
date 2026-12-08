@@ -34,3 +34,6 @@ powershell.bat
 
 # local design tool config/cache
 .impeccable/
+
+# Generated letter verification files
+.codex-tmp/letters/
