@@ -211,7 +211,7 @@ export function ownerNotificationEmail(d: ContactEmailData) {
       ${spacer(28)}
       <tr><td>${button(replyHref, `Reply to ${name}`)}</td></tr>
       ${spacer(28)}
-      <tr><td>${note(`Hitting <strong style="color:${C.ink};">reply</strong> on this email goes straight to ${name}. They&rsquo;ve also been sent a confirmation with reference <strong style="color:${C.ink};">${escapeHtml(d.referenceId)}</strong>.`)}</td></tr>
+      <tr><td>${note(`Hitting <strong style="color:${C.ink};">reply</strong> on this email goes straight to ${name}. Use reference <strong style="color:${C.ink};">${escapeHtml(d.referenceId)}</strong> to identify this message.`)}</td></tr>
     `,
   });
 

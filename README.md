@@ -43,7 +43,7 @@ The repository includes the frontend experience and server-side integrations for
 - **Interactive introduction:** Spline 3D character, animated network background, and typewriter text.
 - **Project showcase:** Featured projects and a gallery organized by category.
 - **Portfolio assistant:** Vee answers questions using the portfolio's own content, with optional Gemini topic matching and scripted fallback responses.
-- **Contact workflow:** Server-side email delivery through Resend, with input validation and rate limiting.
+- **Contact workflow:** Server-side email delivery through Resend, with a branded client confirmation, input validation, and rate limiting. Replies to confirmations reach the portfolio owner.
 - **Client reviews:** Single-use invitation links, Supabase storage, and password-protected administration.
 - **GitHub activity:** Contribution data retrieved through GitHub GraphQL and cached for one hour.
 - **Responsive interface:** Mobile-first layouts, keyboard navigation, and support for reduced-motion preferences.

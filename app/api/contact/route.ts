@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { makeReferenceId, ownerNotificationEmail, type ContactEmailData } from "@/lib/emailTemplates";
+import { makeReferenceId, ownerNotificationEmail, visitorConfirmationEmail, type ContactEmailData } from "@/lib/emailTemplates";
 import { createThrottle, readSubmission, RequestError, textField } from "@/lib/requestSafety";
 export const runtime = "nodejs";
 const throttle = createThrottle(5);
@@ -14,10 +14,19 @@ export async function POST(request: Request) {
     if (!apiKey || !to) return NextResponse.json({ error: "Email is not configured." }, { status: 503 });
     const from = process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
     const data: ContactEmailData = { name, email, message, referenceId: makeReferenceId(), receivedAt: new Date() };
-    const { error } = await new Resend(apiKey).emails.send({ from, to, replyTo: email, ...ownerNotificationEmail(data) });
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({ from, to, replyTo: email, ...ownerNotificationEmail(data) });
     if (error) return NextResponse.json({ error: "Email delivery is temporarily unavailable." }, { status: 502 });
-    // Only the configured owner receives mail. Arbitrary visitor addresses are never recipients.
-    return NextResponse.json({ ok: true, referenceId: data.referenceId, confirmationSent: false });
+    // The message has reached the owner; a confirmation failure must not invite
+    // a retry that would duplicate the original contact message.
+    let confirmationSent = false;
+    try {
+      const confirmation = await resend.emails.send({ from, to: email, replyTo: to, ...visitorConfirmationEmail(data) });
+      confirmationSent = !confirmation.error;
+    } catch {
+      // Keep the accepted contact submission successful if confirmation fails.
+    }
+    return NextResponse.json({ ok: true, referenceId: data.referenceId, confirmationSent });
   } catch (error) {
     return NextResponse.json({ error: error instanceof RequestError ? error.message : "Email delivery is temporarily unavailable." }, { status: error instanceof RequestError ? error.status : 502 });
   }
