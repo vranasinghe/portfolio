@@ -9,6 +9,11 @@ const resumeVersion = createHash("sha256")
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: {
+    "/api/admin/letters": ["./assets/letters/**/*"],
+    "/api/admin/letters/send": ["./assets/letters/**/*"],
+    "/api/admin/letters/worker": ["./node_modules/pdfjs-dist/build/pdf.worker.min.mjs"],
+  },
   env: {
     NEXT_PUBLIC_RESUME_VERSION: resumeVersion,
   },

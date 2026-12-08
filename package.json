@@ -7,9 +7,10 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/check-hierarchy.mjs && node scripts/check-phase01.cjs && node scripts/check-resume.mjs"
+    "test": "node scripts/check-hierarchy.mjs && node scripts/check-phase01.cjs && node scripts/check-resume.mjs && node scripts/check-letters.cjs"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
     "@react-three/drei": "^9.120.0",
     "@react-three/fiber": "^9.0.0",
     "@splinetool/react-spline": "^4.1.0",
@@ -17,6 +18,9 @@
     "framer-motion": "^11.11.11",
     "lucide-react": "^0.300.0",
     "next": "^15.5.19",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "5.4.624",
+    "pizzip": "^3.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-icons": "^5.6.0",
