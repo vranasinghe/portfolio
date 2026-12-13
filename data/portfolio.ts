@@ -34,7 +34,7 @@ export const personalInfo = {
 };
 
 export const heroStats = [
-  { value: "11", label: "Portfolio Projects" },
+  { value: "13", label: "Portfolio Projects" },
   { value: "3rd", label: "Year @ SLIIT" },
   { value: "Data Science", label: "Specialization" },
   { value: "LK", label: "Based in Sri Lanka" },
