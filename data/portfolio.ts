@@ -373,6 +373,17 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/Car Trader.png",
   },
   {
+    title: "Tide & Trail — Travel Collective",
+    description:
+      "A responsive travel website design concept for hosted small-group adventures. An airplane-window hero and boarding-pass cards lead into destination previews, host storytelling, day-by-day itineraries, FAQs, and a booking enquiry form.",
+    tags: ["UI/UX Design", "Responsive Web Design", "Interaction Design", "Travel & Hospitality"],
+    category: "Design",
+    developmentStatus: "prototype",
+    linksCheckedAt: "2026-12-13",
+    live: "https://next-site-x9tw.vercel.app/",
+    imageUrl: "/tide-and-trail-travel-mockup.png",
+  },
+  {
     title: "Zedian — Responsive UI/UX Portfolio V2",
     description:
       "A premium, dark-themed personal portfolio design featuring sleek layout grids, clean typography, interactive components, and smooth scroll transitions.",
