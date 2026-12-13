@@ -384,6 +384,17 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/tide-and-trail-travel-mockup.png",
   },
   {
+    title: "Fruvella — Interactive Beverage Design",
+    description:
+      "An interactive beverage brand design study featuring a real-time 3D cup, four flavour-driven colour themes, ingredient storytelling, size and quantity controls, and a demo cart. Bold typography and playful product imagery carry the experience across desktop and mobile.",
+    tags: ["UI/UX Design", "Three.js", "Lenis", "Responsive Web Design"],
+    category: "Design",
+    developmentStatus: "prototype",
+    linksCheckedAt: "2026-12-13",
+    live: "https://fruvella-ui-design-02.vercel.app/",
+    imageUrl: "/fruvella-beverage-design-mockup.png",
+  },
+  {
     title: "Zedian — Responsive UI/UX Portfolio V2",
     description:
       "A premium, dark-themed personal portfolio design featuring sleek layout grids, clean typography, interactive components, and smooth scroll transitions.",
