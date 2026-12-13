@@ -155,7 +155,7 @@ export default function Projects() {
             <h3 className="text-[1.6rem] tracking-[-0.02em] font-bold text-[var(--text-primary)]">
               Other Noteworthy Projects
             </h3>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">More work across data, web, and mobile development.</p>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">More work across data, web, mobile development, and design.</p>
           </div>
 
           {/* Category tabs with a sliding active pill (one swipeable line on phones) */}

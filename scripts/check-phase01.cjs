@@ -213,8 +213,8 @@ async function main() {
   check((await load('app/api/admin/reviews/route.ts', {}, manageEnv, async () => { throw new Error('network'); }).GET(managedRequest('GET'))).status === 502, 'Network failure controlled');
   check((await load('app/api/admin/reviews/route.ts', {}, manageEnv, async () => Response.json({}, { status: 401 })).GET(managedRequest('GET'))).status === 503, 'Rejected key reported as configuration problem');
   const data = load('data/portfolio.ts');
-  check(data.featuredProjects.length === 4 && data.minorProjects.length === 8, 'All twelve projects retained');
-  check(new Set([...data.featuredProjects, ...data.minorProjects].map(p => p.title)).size === 12, 'No duplicate projects');
+  check(data.featuredProjects.length === 4 && data.minorProjects.length === 9, 'All thirteen projects retained');
+  check(new Set([...data.featuredProjects, ...data.minorProjects].map(p => p.title)).size === 13, 'No duplicate projects');
   check(!JSON.stringify(data.featuredProjects).match(/94\.7|40%|55%|100K|Lead ML Engineer/), 'Unsupported claims removed');
   const vee = load('lib/veeBrain.ts');
   check(vee.veeReply('github activity').actions.some(action => action.href === '#github-activity'), 'Vee activity navigation');
