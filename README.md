@@ -18,7 +18,7 @@ Personal portfolio of Venuja Ranasinghe, a Data Science & AI undergraduate at SL
 
 ## Overview
 
-A personal portfolio showcasing projects across machine learning, data analytics, and web and mobile development. Built with Next.js, React, and TypeScript, the application combines an interactive 3D introduction with a project gallery, GitHub contribution activity, client reviews, and a portfolio assistant.
+A personal portfolio showcasing projects across machine learning, data analytics, web and mobile development, and interface design. Built with Next.js, React, and TypeScript, the application combines an interactive 3D introduction with a project gallery, GitHub contribution activity, client reviews, and a portfolio assistant.
 
 The repository includes the frontend experience and server-side integrations for contact email delivery, review management, and portfolio questions.
 
@@ -35,17 +35,19 @@ The repository includes the frontend experience and server-side integrations for
 - [Repository structure](#repository-structure)
 - [API reference](#api-reference)
 - [Client review management](#client-review-management)
+- [Admin letters](#admin-letters)
 - [Contact](#contact)
 - [License](#license)
 
 ## Features
 
 - **Interactive introduction:** Spline 3D character, animated network background, and typewriter text.
-- **Project showcase:** Featured projects and a gallery organized by category.
+- **Project showcase:** Featured work and a filterable gallery spanning AI, data, web, mobile, and design.
 - **Portfolio assistant:** Vee answers questions using the portfolio's own content, with optional Gemini topic matching and scripted fallback responses.
-- **Contact workflow:** Server-side email delivery through Resend, with a branded client confirmation, input validation, and rate limiting. Replies to confirmations reach the portfolio owner.
+- **Contact workflow:** Resend delivers an owner notification and attempts a branded confirmation to the sender. Both emails share a reference; replies go to the appropriate address.
 - **Client reviews:** Single-use invitation links, Supabase storage, and password-protected administration.
-- **GitHub activity:** Contribution data retrieved through GitHub GraphQL and cached for one hour.
+- **GitHub activity:** Contribution data retrieved through GitHub GraphQL and cached for one hour, with flat and 3D views.
+- **Admin letters:** A password-protected workspace for generating PDF and editable Word letters, with email and device-sharing options.
 - **Responsive interface:** Mobile-first layouts, keyboard navigation, and support for reduced-motion preferences.
 
 ## Technology stack
@@ -54,8 +56,9 @@ The repository includes the frontend experience and server-side integrations for
 |---|---|
 | Framework | Next.js 15 (App Router), React 19, TypeScript |
 | Styling and motion | Tailwind CSS, Framer Motion |
-| 3D | Spline |
+| 3D | Spline, Three.js, React Three Fiber |
 | Services | Resend (email), Supabase (reviews), GitHub GraphQL, Google Gemini |
+| Document generation | pdf-lib, PDF.js, PizZip |
 | Delivery | Vercel, GitHub Actions |
 
 ## Selected projects
@@ -68,6 +71,8 @@ The repository includes the frontend experience and server-side integrations for
 | **CommerceLens** | Python, SQL Server, SSIS, Power BI | [Demo](https://www.youtube.com/watch?v=fqMp3b7j_TQ) |
 | **Aura Space** | React, Vite, Supabase | [Code](https://github.com/vranasinghe/Real-state-project) · [Live](https://real-state-project-gamma.vercel.app) |
 | **Bright Future Voting Platform** | Spring Boot, React, Docker | [Code](https://github.com/vranasinghe/web-voting-system) · [Live](https://web-voting-system.vercel.app/) |
+| **Tide & Trail** | Travel website design concept | [Live](https://next-site-x9tw.vercel.app/) |
+| **Fruvella** | Beverage design study, Three.js | [Live](https://fruvella-ui-design-02.vercel.app/) |
 
 Explore the complete project collection on the [live portfolio](https://www.venuja.online/#projects).
 
@@ -75,7 +80,7 @@ Explore the complete project collection on the [live portfolio](https://www.venu
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 20.19 or later, required by the pinned PDF.js release
 - npm
 - Git
 
@@ -111,7 +116,7 @@ Open [localhost:3000](http://localhost:3000). To use port 3005:
 npm run dev -- --port 3005
 ```
 
-The portfolio can run without service credentials. Vee uses scripted responses, while email delivery, live GitHub activity, and database-backed reviews require the corresponding configuration below.
+The public portfolio can run without service credentials. Vee uses scripted responses, while email delivery, live GitHub activity, and database-backed reviews require the corresponding configuration below. The admin workspace also requires its password and signing secret.
 
 ## Configuration
 
@@ -123,9 +128,11 @@ Only `NEXT_PUBLIC_SHOW_REVIEWS` and `NEXT_PUBLIC_WHATSAPP_NUMBER` are intended f
 
 | Variable | Used for | Notes |
 |---|---|---|
-| `RESEND_API_KEY` | Contact and review emails | Required for the contact form |
+| `RESEND_API_KEY` | Contact, review, and letter emails | Required for sending emails |
 | `CONTACT_TO_EMAIL` | Inbox that receives messages | Required for the contact form |
-| `CONTACT_FROM_EMAIL` | Sender address | Optional; use a verified domain in production |
+| `CONTACT_FROM_EMAIL` | Contact and review sender | Use a Resend-verified domain for production delivery |
+| `LETTER_FROM_EMAIL` | Letter sender | Optional; falls back to `CONTACT_FROM_EMAIL` |
+| `LETTER_REPLY_TO_EMAIL` | Letter reply address | Optional; falls back to `CONTACT_TO_EMAIL` |
 | `SUPABASE_URL` | Review storage | Project URL |
 | `SUPABASE_SECRET_KEY` | Review storage | `sb_secret_...` key; `SUPABASE_SERVICE_ROLE_KEY` also works |
 | `REVIEW_INVITE_SECRET` | Signing invite links and admin sessions | At least 32 characters |
@@ -164,7 +171,8 @@ npm run start
 app/           Pages and API routes
 components/    UI sections and widgets
 data/          Portfolio content (portfolio.ts) and bundled reviews
-lib/           Helpers: reviews, sessions, email, request safety
+lib/           Helpers: reviews, sessions, email, letters, and request safety
+assets/        Private letter template and fonts
 public/        Images and résumé
 scripts/       Regression checks
 supabase/      Database schema for reviews
@@ -181,7 +189,7 @@ Update profile details, skills, projects, experience, education, certifications,
 | `/api/reviews` | `GET`, `POST` | List published reviews; submit one with an invite |
 | `/api/github-activity` | `GET` | Contribution calendar for a year |
 | `/api/vee` | `POST` | Ask the portfolio guide |
-| `/api/admin/*` | Various | Login, invite links and review management |
+| `/api/admin/*` | Various | Admin sessions, review management, and letter generation and delivery |
 
 ## Client review management
 
@@ -204,7 +212,7 @@ Update profile details, skills, projects, experience, education, certifications,
 
 ## Admin letters
 
-Open `/admin/letters` to turn pasted content into a VKR letter using the supplied template. The private admin tool includes live PDF previews, PDF/Word downloads, email with a PDF attachment, and WhatsApp file sharing with a download-and-attach fallback. See [admin letter setup and usage](docs/admin-letters.md) for email configuration and sharing behavior.
+Sign in at `/admin` and open `/admin/letters` to turn pasted content into a VKR letter using the supplied template. The private admin tool includes live PDF previews, PDF/Word downloads, email with a PDF attachment, and WhatsApp file sharing with a download-and-attach fallback. See [admin letter setup and usage](docs/admin-letters.md) for email configuration and sharing behavior.
 
 ## Contact
 
