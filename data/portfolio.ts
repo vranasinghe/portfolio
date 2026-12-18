@@ -514,6 +514,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    title: "Google AI Essentials",
+    link: "https://coursera.org/verify/specialization/BUR24UZYUQWC",
+    image: "/google-ai-essentials-certificate.jpg",
+  },
+  {
     title: "Generative AI for Everyone",
     link: "https://coursera.org/verify/FNBNBNCG0SL8",
     // The file names are swapped on disk: frontend-certificate.jpg.jpg is the
