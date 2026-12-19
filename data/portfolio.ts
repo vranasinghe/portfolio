@@ -164,8 +164,8 @@ const existingSkills: SkillCategory[] = [
     ],
   },
   {
-    category: "DevOps & MLOps",
-    description: "Local MLOps tooling, monitoring instrumentation, and deployment configuration.",
+    category: "DevOps",
+    description: "Containerization, CI/CD pipelines, and cloud deployment configuration.",
     color: "bg-cyan-50 border-cyan-200",
     icon: "☁️",
     items: [
@@ -173,6 +173,13 @@ const existingSkills: SkillCategory[] = [
       { name: "Vercel", Icon: SiVercel, brandColor: "#000000", darkBrandColor: "#ffffff", bgColor: "rgba(0, 0, 0, 0.07)", hoverGlow: "rgba(0, 0, 0, 0.18)" },
       { name: "Maven", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg", brandColor: "#C23531", bgColor: "rgba(194, 53, 49, 0.12)", hoverGlow: "rgba(194, 53, 49, 0.25)" },
     ],
+  },
+  {
+    category: "MLOps",
+    description: "Local MLOps tooling, experiment tracking, and monitoring instrumentation.",
+    color: "bg-indigo-50 border-indigo-200",
+    icon: "📈",
+    items: [],
   },
   {
     category: "Testing",
