@@ -165,7 +165,6 @@ const existingSkills: SkillCategory[] = [
   },
   {
     category: "DevOps",
-    description: "Containerization, CI/CD pipelines, and cloud deployment configuration.",
     color: "bg-cyan-50 border-cyan-200",
     icon: "☁️",
     items: [
@@ -176,7 +175,6 @@ const existingSkills: SkillCategory[] = [
   },
   {
     category: "MLOps",
-    description: "Local MLOps tooling, experiment tracking, and monitoring instrumentation.",
     color: "bg-indigo-50 border-indigo-200",
     icon: "📈",
     items: [],
