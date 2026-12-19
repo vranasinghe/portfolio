@@ -42,11 +42,13 @@ export const additionalSkills: Record<string, Skill[]> = {
     logo("SQLite", SiSqlite, "#66B8E0"),
     logo("Redis", SiRedis, "#FF4438"),
   ],
-  "DevOps & MLOps": [
+  "DevOps": [
     { ...logo("AWS", "/tech/aws-white-cloud.svg", "#FF9900"), lightPlate: false },
     { ...logo("Render", "/tech/render.png", "#FFFFFF"), lightPlate: false },
     logo("GitHub Actions", SiGithubactions, "#2088FF"),
     logo("Nginx", SiNginx, "#00A84F"),
+  ],
+  "MLOps": [
     { ...logo("MLflow", "/tech/mlflow-transparent.svg", "#43A6FF"), lightPlate: false, squareIcon: true },
     { ...logo("DVC", "/tech/dvc-transparent.svg", "#13ADC7"), lightPlate: false, squareIcon: true },
     { ...logo("Prometheus", "/tech/prometheus-transparent.svg", "#E6522C"), lightPlate: false, squareIcon: true },
