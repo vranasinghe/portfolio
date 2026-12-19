@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 const queries = [...new Set([
   "github activity", "about", "projects", "skills", "education", "experience", "achievements",
   "certifications", "contact", "resume", "location", "hello", "thanks", "bye",
-  ...[...featuredProjects, ...minorProjects].map(p => p.title.split(" — ")[0]),
+  ...[...featuredProjects, ...minorProjects].map(p => p.title.split(/\s+[—-]\s+/)[0]),
   ...skills.flatMap(group => group.items.map(item => item.name)),
 ])];
 let windowStart = 0;
