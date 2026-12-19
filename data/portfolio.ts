@@ -279,7 +279,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     id: 2,
-    title: "Aura Space — Modern Real Estate Platform",
+    title: "Aura Space - Modern Real Estate Platform",
     description:
       "A premium, modern real estate marketplace platform built with React, Vite, Tailwind CSS, and a Supabase (PostgreSQL) backend.",
     longDescription:
@@ -292,7 +292,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     id: 3,
-    title: "Bright Future — Student Awards Voting Platform",
+    title: "Bright Future - Student Awards Voting Platform",
     projectType: "team",
     description:
       "A full-stack student awards voting platform with events, nominees, dashboards, notifications, and results reports.",
@@ -345,7 +345,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/ai-support-platform.png",
   },
   {
-    title: "DengueRisk — Outbreak Prediction Model",
+    title: "DengueRisk - Outbreak Prediction Model",
     description:
       "Predictive model for dengue outbreak risk using geospatial data, weather patterns, and historical case records to identify high-risk transmission zones.",
     tags: ["Python", "Scikit-learn", "GeoPandas", "Folium", "Machine Learning", "Spatial Data Science"],
@@ -357,7 +357,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/Dengu Risk.png",
   },
   {
-    title: "CommerceLens — E-Commerce Data Intelligence",
+    title: "CommerceLens - E-Commerce Data Intelligence",
     description:
       "An e-commerce analytics project organized around Olist marketplace data, Python, SQL, SSIS and Power BI. Pipeline execution, evaluation and individual contributions remain to be verified.",
     tags: ["Python", "Pandas", "SQL Server", "SSIS", "Power BI", "DAX", "Data Warehousing", "ETL"],
@@ -369,7 +369,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/CommerceLens.webp",
   },
   {
-    title: "CarTrader — Premium Car Marketplace",
+    title: "CarTrader - Premium Car Marketplace",
     description:
       "A modern car buying & selling marketplace platform utilizing a glassmorphic interface, client-side localStorage database simulation, and a full-stack Java Servlet backend.",
     tags: ["Java Servlets", "JavaServer Pages (JSP)", "Vanilla CSS", "ES6 JavaScript", "HTML5", "Apache Tomcat"],
@@ -379,7 +379,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/Car Trader.png",
   },
   {
-    title: "Tide & Trail — Travel Collective",
+    title: "Tide & Trail - Travel Collective",
     description:
       "A responsive travel website design concept for hosted small-group adventures. An airplane-window hero and boarding-pass cards lead into destination previews, host storytelling, day-by-day itineraries, FAQs, and a booking enquiry form.",
     tags: ["UI/UX Design", "Responsive Web Design", "Interaction Design", "Travel & Hospitality"],
@@ -390,7 +390,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/tide-and-trail-travel-mockup.png",
   },
   {
-    title: "Fruvella — Interactive Beverage Design",
+    title: "Fruvella - Interactive Beverage Design",
     description:
       "An interactive beverage brand design study featuring a real-time 3D cup, four flavour-driven colour themes, ingredient storytelling, size and quantity controls, and a demo cart. Bold typography and playful product imagery carry the experience across desktop and mobile.",
     tags: ["UI/UX Design", "Three.js", "Lenis", "Responsive Web Design"],
@@ -401,7 +401,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/fruvella-beverage-design-mockup.png",
   },
   {
-    title: "Zedian — Responsive UI/UX Portfolio V2",
+    title: "Zedian - Responsive UI/UX Portfolio V2",
     description:
       "A premium, dark-themed personal portfolio design featuring sleek layout grids, clean typography, interactive components, and smooth scroll transitions.",
     tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
@@ -433,7 +433,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/E-Commerce Web System.webp",
   },
   {
-    title: "Dateza — Real-Time Social & Chat Platform",
+    title: "Dateza - Real-Time Social & Chat Platform",
     description:
       "A full-stack real-time social and dating platform with instant messaging, swipe-based matching, user profiles, stories, online status, and notifications. Socket.IO powers the live chat, Zustand manages state, and the interface runs on both web and mobile.",
     tags: ["React Native", "Expo Router", "Node.js", "Express.js", "Socket.IO", "PostgreSQL", "Zustand", "NativeWind"],

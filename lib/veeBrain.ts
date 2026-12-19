@@ -44,7 +44,7 @@ const countOf = (q: string, words: string[]) => words.filter((w) => mentions(q, 
 const titleCase = (s: string) =>
   s.toLowerCase().replace(/(^|[\s/&])([a-z])/g, (_, p, c) => p + c.toUpperCase()).replace(/\bAi\b/, "AI").replace(/Devops/, "DevOps");
 
-const shortTitle = (t: string) => t.split(" — ")[0];
+const shortTitle = (t: string) => t.split(/\s+[—-]\s+/)[0];
 const firstName = personalInfo.name.split(" ")[0];
 
 // ── knowledge built from the portfolio data ──────────────
