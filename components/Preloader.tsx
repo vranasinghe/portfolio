@@ -290,7 +290,6 @@ export default function Preloader() {
           exit={{ opacity: 0, filter: "blur(8px)" }}
           transition={{ duration: 0.7, ease: EASE_OUT }}
         >
-          <button autoFocus type="button" onClick={() => setDone(true)} className="absolute top-6 right-6 z-10 min-h-11 border border-white px-4">Skip intro</button>
           {/* Faint blueprint grid, fading out toward the edges */}
           <div
             aria-hidden="true"
