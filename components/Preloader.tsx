@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { personalInfo } from "@/data/portfolio";
@@ -75,7 +76,8 @@ function monogram(x: number, y: number, w: number, h: number): [number, number][
 }
 
 export default function Preloader() {
-  const [done, setDone] = useState(true);
+  const pathname = usePathname();
+  const [done, setDone] = useState(() => pathname !== "/");
   useEffect(() => {
     const play = () => { setProgress(0); setDone(false); };
     window.addEventListener("portfolio:play-intro", play);
