@@ -346,7 +346,7 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/ai-support-platform.png",
   },
   {
-    title: "RetailOps AI - End-to-End Retail Forecasting & MLOps Platform",
+    title: "RetailOps AI - Retail Forecasting & MLOps Platform",
     description:
       "An end-to-end retail intelligence platform combining demand forecasting, inventory decision support, automated ML pipelines and model lifecycle management.",
     tags: ["Python", "LightGBM", "XGBoost", "MLflow", "Prefect", "FastAPI", "Next.js", "Docker"],
