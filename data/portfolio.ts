@@ -346,6 +346,18 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/ai-support-platform.png",
   },
   {
+    title: "RetailOps AI - End-to-End Retail Forecasting & MLOps Platform",
+    description:
+      "An end-to-end retail intelligence platform combining demand forecasting, inventory decision support, automated ML pipelines and model lifecycle management.",
+    tags: ["Python", "LightGBM", "XGBoost", "MLflow", "Prefect", "FastAPI", "Next.js", "Docker"],
+    category: "AI / ML",
+    statusLabel: "Active Development | 2026",
+    developmentStatus: "in-development",
+    github: "https://github.com/vranasinghe/RetailOps",
+    demoVideo: "https://youtu.be/eIvd9a2Jf7M",
+    imageUrl: "/retailops-ai.jpg",
+  },
+  {
     title: "DengueRisk - Outbreak Prediction Model",
     description:
       "Predictive model for dengue outbreak risk using geospatial data, weather patterns, and historical case records to identify high-risk transmission zones.",
