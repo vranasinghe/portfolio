@@ -352,6 +352,7 @@ export const minorProjects: MinorProject[] = [
     tags: ["Python", "LightGBM", "XGBoost", "MLflow", "Prefect", "FastAPI", "Next.js", "Docker"],
     category: "AI / ML",
     github: "https://github.com/vranasinghe/RetailOps",
+    demoVideo: "https://youtu.be/eIvd9a2Jf7M",
     imageUrl: "/retailops-ai.jpg",
   },
   {
