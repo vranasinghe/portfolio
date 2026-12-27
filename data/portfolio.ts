@@ -364,6 +364,7 @@ export const minorProjects: MinorProject[] = [
     tags: ["R", "Shiny", "Stan", "ggplot2", "Statistical Modelling", "Bayesian Analysis"],
     category: "Data & BI",
     github: "https://github.com/vranasinghe/EduRisk-Analytics",
+    demoVideo: "https://youtu.be/n38s4ypf9qI",
     imageUrl: "/edurisk-analytics.jpg",
   },
   {
