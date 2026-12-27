@@ -358,6 +358,15 @@ export const minorProjects: MinorProject[] = [
     imageUrl: "/retailops-ai.jpg",
   },
   {
+    title: "EduRisk Analytics - Student Performance & Statistical Modelling",
+    description:
+      "An interactive R Shiny academic analytics application built on synthetic student exam records for exploratory analysis, statistical hypothesis testing, mark prediction, failure risk modelling, and Bayesian analysis.",
+    tags: ["R", "Shiny", "Stan", "ggplot2", "Statistical Modelling", "Bayesian Analysis"],
+    category: "Data & BI",
+    github: "https://github.com/vranasinghe/EduRisk-Analytics",
+    imageUrl: "/edurisk-analytics.jpg",
+  },
+  {
     title: "DengueRisk - Outbreak Prediction Model",
     description:
       "Predictive model for dengue outbreak risk using geospatial data, weather patterns, and historical case records to identify high-risk transmission zones.",
