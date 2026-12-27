@@ -28,7 +28,13 @@ const nextConfig = {
   // Transpile ESM-only packages that Next.js needs to process
   transpilePackages: ["three", "@splinetool/runtime"],
 
+  experimental: {
+    optimizePackageImports: ["lucide-react", "react-icons", "framer-motion"],
+  },
+
   images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 85, 90, 95],
     remotePatterns: [
       {
         protocol: "https",

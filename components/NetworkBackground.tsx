@@ -10,6 +10,7 @@ interface Node {
 }
 
 const LINK_DISTANCE = 150;
+const LINK_DISTANCE_SQ = LINK_DISTANCE * LINK_DISTANCE;
 
 /**
  * v2 hero background: a field of drifting nodes joined by faint lines
@@ -40,7 +41,7 @@ export default function NetworkBackground({ className = "" }: { className?: stri
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(70, Math.floor(width / 18));
+      const count = width < 640 ? Math.min(34, Math.floor(width / 18)) : Math.min(70, Math.floor(width / 18));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -62,11 +63,16 @@ export default function NetworkBackground({ className = "" }: { className?: stri
       }
 
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i];
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK_DISTANCE) {
+          const dx = a.x - b.x;
+          if (dx >= LINK_DISTANCE || dx <= -LINK_DISTANCE) continue;
+          const dy = a.y - b.y;
+          if (dy >= LINK_DISTANCE || dy <= -LINK_DISTANCE) continue;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DISTANCE_SQ) {
+            const d = Math.sqrt(d2);
             ctx.strokeStyle = `rgba(${rgb},${0.35 * (1 - d / LINK_DISTANCE)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);

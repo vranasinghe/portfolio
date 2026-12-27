@@ -32,7 +32,7 @@ export default function Nav() {
     };
     const handleScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
-    const refresh = window.setInterval(update, 1000); // Reconcile late canvas/layout changes after smooth navigation.
+    const refresh = window.setInterval(() => { if (!document.hidden) update(); }, 2500); // Reconcile late canvas/layout changes after smooth navigation.
     const observer = new ResizeObserver(handleScroll);
     observer.observe(document.body);
     for (const item of NAV_ITEMS) {
@@ -41,7 +41,7 @@ export default function Nav() {
     }
     window.addEventListener("scrollend", update);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
