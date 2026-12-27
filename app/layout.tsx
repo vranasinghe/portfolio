@@ -40,10 +40,7 @@ export default function RootLayout({
     // data-* attributes on <html> before React hydrates. Only affects this tag.
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-        />
+        <link rel="preconnect" href="https://prod.spline.design" crossOrigin="" />
       </head>
       <body
         suppressHydrationWarning

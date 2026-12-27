@@ -46,7 +46,15 @@ export default function About() {
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
               className="absolute left-3 top-8 px-3 py-1.5 bg-[var(--card-bg)] border border-[var(--rule-card)] text-xs font-label font-semibold text-[var(--text-primary)] flex items-center gap-1.5 shadow-md"
             >
-              <i className="devicon-python-plain colored text-base" />
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                alt=""
+                aria-hidden="true"
+                width={16}
+                height={16}
+                loading="lazy"
+                className="w-4 h-4 object-contain"
+              />
               Python
             </motion.div>
 
@@ -55,7 +63,15 @@ export default function About() {
               transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 0.8 }}
               className="absolute right-3 top-16 px-3 py-1.5 bg-[var(--card-bg)] border border-[var(--rule-card)] text-xs font-label font-semibold text-[var(--text-primary)] flex items-center gap-1.5 shadow-md"
             >
-              <i className="devicon-react-original colored text-base" />
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                alt=""
+                aria-hidden="true"
+                width={16}
+                height={16}
+                loading="lazy"
+                className="w-4 h-4 object-contain"
+              />
               React
             </motion.div>
 
