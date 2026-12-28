@@ -334,6 +334,18 @@ export interface MinorProject extends ProjectMetadata {
 
 export const minorProjects: MinorProject[] = [
   {
+    title: "CyberSentinel AI : Multi-Agent Cybersecurity Platform",
+    description: "An evidence-driven multi-agent cybersecurity platform that coordinates threat detection, log analysis, risk assessment, human-approved simulated responses and automated incident reporting through persistent LangGraph workflows.",
+    tags: ["Python", "LangGraph", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Docker", "GitHub Actions"],
+    category: "AI / ML",
+    categoryLabel: "Agentic AI · Cybersecurity",
+    statusLabel: "Active Development | 2026",
+    developmentStatus: "in-development",
+    github: "https://github.com/vranasinghe/CyberSentinel-AI",
+    demoVideo: "https://youtu.be/EYDuKKZtfHc",
+    imageUrl: "/cybersentinel-ai.png",
+  },
+  {
     title: "Multi-Tenant AI Customer Support Platform with RAG",
     description: "A multi-tenant SaaS platform for creating customized AI support chatbots from business knowledge sources. It features document and website ingestion, hybrid search, real-time response streaming, and embeddable chat widgets with tenant isolation.",
     tags: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "pgvector", "Redis", "Celery", "Docker", "RAG"],
